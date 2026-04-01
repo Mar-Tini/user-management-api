@@ -6,12 +6,23 @@ API REST simple pour la gestion des utilisateurs, construite avec FastAPI et une
 
 ## Objectif
 
-API CRUD Users propre, modulaire et prête pour production.
+API CRUD Users propre, modulaire et sécurisée avec authentification JWT      .
 
 ---
+
+### Authentification (JWT)
+
+- L’utilisateur envoie : **username + password**
+ - Le backend vérifie les identifiants
+ - Si OK,  génération d’un JWT access token
+ - Le token est utilisé pour accéder aux routes protégées
+
+
+--- 
 ## Structure du projet
 
 - app/
+    - core/ # Security (JWT, hash password)
     - models/ # Table User (SQLAlchemy)
     - schemas/ # Validation des données (Pydantic)
     - services/ # Logique métier (CRUD User)

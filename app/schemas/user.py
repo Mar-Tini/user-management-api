@@ -1,18 +1,23 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
+from typing import Optional
 
+# BASE
 class UserBase(BaseModel):
     name: str
     email: EmailStr
 
+# CREATE
 class UserCreate(UserBase):
-    pass
+    password: str = Field(..., min_length=8, max_length=72)  
 
+# UPDATE
+class UserUpdate(BaseModel):
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    password: Optional[str] = Field(default=None, min_length=8, max_length=72)
+
+# RESPONSE
 class UserResponse(UserBase):
     id: int
 
-    class Config:
-        from_attributes = True  
-
-class UserUpdate(UserBase):
-    name: str | None = None
-    email: EmailStr | None = None
+    model_config = {"from_attributes": True}  
